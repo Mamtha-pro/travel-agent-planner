@@ -1,13 +1,22 @@
 server:
-  port: 8081
+  port: 8080
 
 spring:
   application:
     name: ai-agent-backend
 
   ai:
-    openai:
-      api-key: ${OPENAI_API_KEY:}
+    ollama:
+      base-url: http://localhost:11434
       chat:
         options:
-          model: gpt-4o-mini
+          model: llama3.2
+
+# Tool calling needs a tool-capable Ollama model (llama3.2, qwen2.5, mistral).
+# For tool-less models such as smollm, set this to false.
+app:
+  cors:
+    # Comma-separated list of frontend origins allowed to call /api/**
+    allowed-origins: http://localhost:4200
+  ai:
+    tools-enabled: true

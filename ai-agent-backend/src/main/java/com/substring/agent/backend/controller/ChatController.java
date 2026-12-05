@@ -10,21 +10,29 @@ import org.springframework.web.bind.annotation.RestController;
 import com.substring.agent.backend.service.ChatServices;
 
 @RestController
-@RequestMapping("/chat")
+@RequestMapping("/api/chat")
 public class ChatController {
+
+    public record ChatRequest(String message) {
+    }
+
+    public record ChatResponse(String reply) {
+    }
 
     private final ChatServices chatService;
 
     public ChatController(ChatServices chatService) {
         this.chatService = chatService;
     }
-@PostMapping
-public ResponseEntity<String> chat(
-        @RequestHeader("Conversation-Id") String conversationId,
-        @RequestBody String message) {
 
-    return ResponseEntity.ok(
-            chatService.chat(message, conversationId)
-    );
-}
+    @PostMapping
+    public ResponseEntity<ChatResponse> chat(
+            @RequestHeader("Conversation-Id") String conversationId,
+            @RequestBody ChatRequest request) {
+
+        if (request == null || request.message() == null || request.message().isBlank()) {
+            throw new IllegalArgumentException("Message is required.");
+        }
+        return ResponseEntity.ok(new ChatResponse(chatService.chat(request.message(), conversationId)));
+    }
 }

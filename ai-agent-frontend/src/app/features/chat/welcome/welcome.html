@@ -1,0 +1,33 @@
+<section class="welcome">
+  <div class="hero">
+    <div class="avatar"><app-hostess /></div>
+    <div class="intro">Hi, I'm Aira — your air hostess ✈️</div>
+    <h1>Where to <span class="grad">next?</span></h1>
+    <p>
+      I'm <strong>{{ config().appName }}</strong
+      >, your AI travel agent. I search flights, compare hotels, check the forecast and plan trips that fit your
+      budget.
+    </p>
+  </div>
+
+  <div class="destinations">
+    @for (d of config().destinations; track d.name; let i = $index) {
+      <button type="button" class="dest" [class.warm]="i % 2 === 1" (click)="planTrip(d.name)">
+        <span class="big-emoji">{{ d.emoji }}</span>
+        <span class="from">From {{ config().origin }} · {{ config().travelDateLabel }}</span>
+        <span class="dest-name">{{ d.name }}</span>
+        <span class="dest-tagline">{{ d.tagline }}</span>
+        <span class="cta">Plan this trip →</span>
+      </button>
+    }
+  </div>
+
+  <div class="prompts">
+    @for (g of config().promptGroups; track g.label) {
+      <button type="button" class="prompt-card" (click)="prompt.emit(g.prompts[0])">
+        <span class="group">{{ g.emoji }} {{ g.label }}</span>
+        <span class="text">{{ g.prompts[0] }}</span>
+      </button>
+    }
+  </div>
+</section>

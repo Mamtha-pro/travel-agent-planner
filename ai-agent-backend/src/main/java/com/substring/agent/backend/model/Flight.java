@@ -7,9 +7,39 @@ public class Flight {
     private String destination;
     private String date;
     private Integer price;
+    private String flightId;
+    private String departure;
 
 
     public Flight() {
+    }
+
+    public Flight(String flightId,
+                  String airline,
+                  String source,
+                  String destination,
+                  String date,
+                  String departure,
+                  Integer price) {
+        this(airline, source, destination, date, price);
+        this.flightId = flightId;
+        this.departure = departure;
+    }
+
+    public String getFlightId() {
+        return flightId;
+    }
+
+    public void setFlightId(String flightId) {
+        this.flightId = flightId;
+    }
+
+    public String getDeparture() {
+        return departure;
+    }
+
+    public void setDeparture(String departure) {
+        this.departure = departure;
     }
 
    public Flight(String airline,

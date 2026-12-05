@@ -1,0 +1,28 @@
+.boot {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+
+  h1 {
+    margin: 0;
+    font: var(--mat-sys-headline-small);
+    color: var(--mat-sys-on-surface);
+  }
+
+  p {
+    margin: 0 0 8px;
+    max-width: 420px;
+  }
+}
+
+.boot-icon {
+  width: 56px;
+  height: 56px;
+  font-size: 56px;
+  color: var(--mat-sys-error);
+}

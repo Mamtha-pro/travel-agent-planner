@@ -1,0 +1,212 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: linear-gradient(135deg, var(--mat-sys-surface-container-low), var(--mat-sys-surface) 60%);
+}
+
+.toolbar {
+  flex: none;
+  gap: 8px;
+  background: var(--mat-sys-surface);
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+
+  .title {
+    font-weight: 700;
+  }
+}
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.aira {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+
+  .avatar {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #38bdf8;
+  }
+
+  .aira-name {
+    font: var(--mat-sys-label-large);
+    font-weight: 700;
+
+    span {
+      font-weight: 400;
+      color: var(--mat-sys-on-surface-variant);
+    }
+  }
+
+  .say {
+    margin-top: 2px;
+    padding: 6px 12px;
+    border-radius: 16px 16px 16px 4px;
+    background: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+    font-size: 14px;
+  }
+}
+
+.stepper {
+  background: transparent;
+  // Steps advance through the flow, not by clicking the header
+  ::ng-deep .mat-step-header {
+    pointer-events: none;
+  }
+}
+
+.panel {
+  padding: 8px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 12px;
+  padding-top: 8px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+
+  &.center {
+    justify-content: center;
+  }
+
+  .summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+}
+
+.flight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 16px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 16px;
+  background: var(--mat-sys-surface-container-lowest);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+
+  &:hover:not(:disabled) {
+    border-color: var(--mat-sys-primary);
+    box-shadow: var(--mat-sys-level2);
+  }
+
+  .info,
+  .price {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .price {
+    align-items: flex-end;
+
+    b {
+      font-size: 18px;
+      color: var(--mat-sys-primary);
+    }
+  }
+
+  .airline {
+    font-weight: 600;
+  }
+
+  small {
+    font: var(--mat-sys-label-small);
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  .route {
+    font-size: 14px;
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.empty {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.trip {
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--mat-sys-surface-container);
+  font-size: 14px;
+
+  .trip-title {
+    font-weight: 600;
+  }
+  .trip-sub {
+    color: var(--mat-sys-on-surface-variant);
+  }
+  .trip-total {
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--mat-sys-primary);
+  }
+}
+
+.done {
+  text-align: center;
+
+  .party {
+    font-size: 48px;
+  }
+  .ref-label {
+    margin-top: 12px;
+    font: var(--mat-sys-label-small);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mat-sys-on-surface-variant);
+  }
+  .ref {
+    font: 700 30px/1.3 ui-monospace, Consolas, monospace;
+    color: #059669;
+  }
+  p {
+    margin-top: 16px;
+    line-height: 1.6;
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.error {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  font-size: 14px;
+}

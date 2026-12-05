@@ -1,0 +1,100 @@
+<div class="head">
+  <div>
+    <h2>💰 Trip budget planner</h2>
+    <p>Set a budget — I'll match flights &amp; stays to it.</p>
+  </div>
+  <button mat-icon-button class="close" aria-label="Close planner" (click)="closePlanner.emit()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<div class="body scroll-thin">
+  <section>
+    <h3 class="section-title">Popular plans</h3>
+    <div class="presets">
+      @for (p of config().budgetPresets; track p.title) {
+        <button type="button" class="preset" [class.selected]="selectedPreset() === p" (click)="applyPreset(p)">
+          <span class="emoji">{{ p.emoji }}</span>
+          <span class="info">
+            <span class="title">{{ p.title }}</span>
+            <span class="sub"
+              >{{ p.nights }} nights · {{ p.travellers }} traveller{{ p.travellers > 1 ? 's' : '' }} ·
+              {{ p.style }}</span
+            >
+          </span>
+          <span class="price">{{ p.budget | inr }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <h3 class="section-title">Customise</h3>
+    <div class="grid">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>From</mat-label>
+        <input matInput formControlName="from" required />
+      </mat-form-field>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>To</mat-label>
+        <input matInput formControlName="to" [matAutocomplete]="destinations" required />
+        <mat-autocomplete #destinations="matAutocomplete">
+          @for (d of config().destinations; track d.name) {
+            <mat-option [value]="d.name">{{ d.name }}</mat-option>
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="full">
+        <mat-label>Departure date</mat-label>
+        <input matInput type="date" formControlName="date" required />
+      </mat-form-field>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Nights</mat-label>
+        <input matInput type="number" min="1" max="30" formControlName="nights" />
+      </mat-form-field>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Travellers</mat-label>
+        <input matInput type="number" min="1" max="9" formControlName="travellers" />
+      </mat-form-field>
+    </div>
+
+    <span class="label">Travel style</span>
+    <mat-button-toggle-group formControlName="style" class="styles" aria-label="Travel style">
+      <mat-button-toggle value="budget">🎒 Budget</mat-button-toggle>
+      <mat-button-toggle value="comfort">🧳 Comfort</mat-button-toggle>
+      <mat-button-toggle value="luxury">💎 Luxury</mat-button-toggle>
+    </mat-button-toggle-group>
+
+    <div class="budget-head">
+      <span class="label">Total budget</span>
+      <output>{{ breakdown().budget | inr }}</output>
+    </div>
+    <mat-slider min="5000" max="200000" step="1000" class="slider">
+      <input matSliderThumb formControlName="budget" aria-label="Total budget" />
+    </mat-slider>
+    <div class="range"><span>₹5k</span><span>₹2L</span></div>
+
+    <div class="split">
+      <div class="split-head">
+        <span class="section-title">Suggested split</span>
+        <span class="rooms"
+          >{{ breakdown().rooms }} room{{ breakdown().rooms > 1 ? 's' : '' }} · {{ breakdown().nights }} night{{
+            breakdown().nights > 1 ? 's' : ''
+          }}</span
+        >
+      </div>
+      @for (row of breakdown().rows; track row.label) {
+        <div class="split-row">
+          <div class="line">
+            <span>{{ row.icon }} {{ row.label }}</span>
+            <b>{{ row.amount | inr }}</b>
+          </div>
+          <mat-progress-bar mode="determinate" [value]="row.percent" [style.--mat-progress-bar-active-indicator-color]="row.color" />
+          <div class="row-hint">{{ row.hint }}</div>
+        </div>
+      }
+    </div>
+
+    <button mat-flat-button class="submit" type="submit">Plan my trip ✈️</button>
+  </form>
+</div>

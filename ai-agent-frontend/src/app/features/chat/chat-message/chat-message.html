@@ -1,0 +1,35 @@
+@let m = message();
+@if (m.role === 'user') {
+  <div class="msg-row user">
+    <div class="bubble">{{ m.text }}</div>
+  </div>
+} @else {
+  <div class="msg-row agent">
+    @if (m.error) {
+      <div class="avatar error">!</div>
+    } @else {
+      <div class="avatar"><app-hostess /></div>
+    }
+    <div class="content">
+      <div class="meta">
+        <span class="who">{{ appName() }}</span>
+        <span class="time">{{ m.time | date: 'shortTime' }}</span>
+      </div>
+      @if (m.error) {
+        <div class="error-box">{{ m.text }}</div>
+      } @else {
+        <div class="md" [innerHTML]="m.text | markdown"></div>
+      }
+      <div class="actions" [class.always]="m.error">
+        @if (!m.error) {
+          <button mat-button (click)="copy()">
+            <mat-icon>{{ copied() ? 'check' : 'content_copy' }}</mat-icon>{{ copied() ? 'Copied' : 'Copy' }}
+          </button>
+        }
+        @if (m.retryPrompt) {
+          <button mat-button class="retry" (click)="retry.emit(m)"><mat-icon>refresh</mat-icon>Retry</button>
+        }
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,134 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px 16px;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  color: #fff;
+  background: var(--app-gradient);
+  box-shadow: 0 6px 16px rgb(14 165 233 / 0.3);
+
+  mat-icon {
+    transform: rotate(45deg);
+  }
+}
+
+.name {
+  font: var(--mat-sys-title-large);
+  font-weight: 700;
+}
+
+.tagline {
+  font: var(--mat-sys-label-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.close {
+  margin-left: auto;
+}
+
+@media (min-width: 1024px) {
+  .close {
+    display: none;
+  }
+}
+
+.new-trip {
+  padding: 0 16px;
+
+  button {
+    width: 100%;
+  }
+}
+
+nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px 16px;
+  overflow-y: auto;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 16px;
+  background: var(--mat-sys-surface-container-lowest);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    border-color 0.15s;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--mat-sys-primary);
+    box-shadow: var(--mat-sys-level2);
+  }
+
+  .emoji {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .label {
+    font: var(--mat-sys-label-large);
+  }
+  .hint {
+    font: var(--mat-sys-label-small);
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.prompt {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--mat-sys-surface-container-high);
+    color: var(--mat-sys-on-surface);
+  }
+}
+
+.footer {
+  padding: 12px;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+
+  .theme {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

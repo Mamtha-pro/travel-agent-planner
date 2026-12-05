@@ -7,37 +7,31 @@ import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.stereotype.Component;
 
 import com.substring.agent.backend.model.Flight;
+import com.substring.agent.backend.service.BookingService;
 
 @Component 
 public class FlightTools {
 
-    private final List<Flight> flights = List.of(
-        new Flight("IndiGo", "Delhi", "Goa", "2026-08-21", 4200),
-        new Flight("Air India", "Delhi", "Goa", "2026-08-21", 5600),
-        new Flight("SpiceJet", "Delhi", "Goa", "2026-08-21", 3900),
-        new Flight("IndiGo", "Delhi", "Mumbai", "2026-08-21", 3500),
-        new Flight("Air India", "Delhi", "Mumbai", "2026-08-21", 4800),
-        new Flight("SpiceJet", "Delhi", "Mumbai", "2026-08-21", 3200)
-    );
+    private final BookingService bookingService;
+
+    public FlightTools(BookingService bookingService) {
+        this.bookingService = bookingService;
+    }
 
 @Tool(
     name = "searchFlight",
-    description = "Search for flights based on source, destination and date. Returns a list of matching flights."
+    description = "Search for flights based on source, destination and date. Returns a list of matching flights with flight IDs."
 )
 public String searchFlight(String source, String destination, String date) {
 
-    List<Flight> filteredFlights = flights.stream()
-            .filter(f -> f.getSource().equalsIgnoreCase(source)
-                    && f.getDestination().equalsIgnoreCase(destination)
-                    && f.getDate().equals(date))
-            .toList();
+    List<Flight> filteredFlights = bookingService.searchFlights(source, destination, date);
 
     if (filteredFlights.isEmpty()) {
         return "No flights found for the given criteria.";
     }
 
     return filteredFlights.stream()
-            .map(f -> f.getAirline() + " : INR " + f.getPrice())
+            .map(f -> f.getFlightId() + " " + f.getAirline() + " departs " + f.getDeparture() + " : INR " + f.getPrice())
             .collect(Collectors.joining(", "));
 }
 

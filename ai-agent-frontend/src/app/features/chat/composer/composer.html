@@ -1,0 +1,35 @@
+<div class="composer">
+  <div class="chips scroll-thin">
+    @for (a of actions; track a.type) {
+      <button mat-stroked-button class="chip" type="button" (click)="quickAction.emit(a.type)">
+        {{ a.emoji }} {{ a.type === 'budget' ? 'Budget planner' : a.label }}
+      </button>
+    }
+  </div>
+
+  <form class="box" (ngSubmit)="submit()">
+    <label class="sr-only" for="messageInput">Message</label>
+    <textarea
+      #field
+      id="messageInput"
+      class="scroll-thin"
+      [formControl]="text"
+      cdkTextareaAutosize
+      cdkAutosizeMinRows="1"
+      cdkAutosizeMaxRows="8"
+      placeholder="Ask about flights, hotels, weather — or plan a trip on a budget…"
+      (keydown.enter)="onEnter($event)"
+    ></textarea>
+    <div class="row">
+      <span class="hint"><kbd>Enter</kbd> send · <kbd>Shift + Enter</kbd> new line</span>
+      <button mat-fab class="send" type="submit" aria-label="Send message" [disabled]="!canSend()">
+        <mat-icon>arrow_upward</mat-icon>
+      </button>
+    </div>
+  </form>
+
+  <p class="demo">
+    Demo data: flights {{ config().origin }} → {{ destinationNames().join(' / ') }} on
+    {{ config().travelDateLabel }} · hotels in {{ destinationNames().join(' & ') }}
+  </p>
+</div>

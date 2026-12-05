@@ -1,0 +1,45 @@
+<div class="brand">
+  <div class="logo"><mat-icon>flight</mat-icon></div>
+  <div class="titles">
+    <div class="name">{{ config().appName }}</div>
+    <div class="tagline">{{ config().tagline }}</div>
+  </div>
+  <button mat-icon-button class="close" aria-label="Close menu" (click)="closeMenu.emit()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<div class="new-trip">
+  <button mat-flat-button (click)="newTrip.emit()"><mat-icon>add</mat-icon> New trip</button>
+</div>
+
+<nav class="scroll-thin">
+  <section>
+    <h3 class="section-title">Quick actions</h3>
+    <div class="quick-grid">
+      @for (a of actions; track a.type) {
+        <button type="button" class="quick-card" (click)="quickAction.emit(a.type)">
+          <span class="emoji">{{ a.emoji }}</span>
+          <span class="label">{{ a.label }}</span>
+          <span class="hint">{{ a.hint }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  @for (group of config().promptGroups; track group.label) {
+    <section>
+      <h3 class="section-title">{{ group.emoji }} {{ group.label }}</h3>
+      @for (p of group.prompts; track p) {
+        <button type="button" class="prompt" (click)="prompt.emit(p)">{{ p }}</button>
+      }
+    </section>
+  }
+</nav>
+
+<div class="footer">
+  <button mat-button class="theme" (click)="theme.toggle()">
+    <mat-icon>{{ theme.mode() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    {{ theme.mode() === 'dark' ? 'Light mode' : 'Dark mode' }}
+  </button>
+</div>

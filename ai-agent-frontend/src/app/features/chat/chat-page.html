@@ -1,0 +1,78 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav
+    class="left"
+    [mode]="isDesktop().matches ? 'side' : 'over'"
+    [opened]="isDesktop().matches || menuOpen()"
+    (closedStart)="menuOpen.set(false)"
+  >
+    <app-sidebar
+      [config]="config()"
+      (quickAction)="quickAction($event)"
+      (prompt)="sendPrompt($event)"
+      (newTrip)="newTrip()"
+      (closeMenu)="menuOpen.set(false)"
+    />
+  </mat-sidenav>
+
+  <mat-sidenav
+    class="right"
+    position="end"
+    [mode]="isWide().matches ? 'side' : 'over'"
+    [opened]="isWide().matches || plannerOpen()"
+    (closedStart)="plannerOpen.set(false)"
+  >
+    <app-budget-planner (plan)="sendPrompt($event)" (closePlanner)="plannerOpen.set(false)" />
+  </mat-sidenav>
+
+  <mat-sidenav-content class="main">
+    <mat-toolbar class="toolbar">
+      @if (!isDesktop().matches) {
+        <button mat-icon-button aria-label="Open menu" (click)="menuOpen.set(true)">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <span class="app-name">{{ config().appName }}</span>
+      } @else {
+        <span class="status"><i class="dot"></i> Travel agent online</span>
+        <span class="chip sky">✈️ Flights</span>
+        <span class="chip violet">🏨 Hotels</span>
+        <span class="chip amber">⛅ Weather</span>
+      }
+
+      <span class="spacer"></span>
+
+      <span
+        class="conv-badge"
+        [matTooltip]="'Conversation ' + store.conversationId() + ' — the agent remembers context within this trip'"
+      >
+        <mat-icon>chat_bubble</mat-icon>{{ store.conversationId().slice(0, 8) }}
+      </span>
+      <a mat-flat-button routerLink="/book" class="book-btn">
+        <mat-icon>flight_takeoff</mat-icon><span class="label">Book a flight</span>
+      </a>
+      @if (!isWide().matches) {
+        <button mat-tonal-button class="planner-btn" (click)="plannerOpen.set(true)">
+          <mat-icon>savings</mat-icon><span class="label">Budget planner</span>
+        </button>
+      }
+      <button mat-icon-button aria-label="Toggle dark mode" (click)="theme.toggle()">
+        <mat-icon>{{ theme.mode() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+    </mat-toolbar>
+
+    <app-message-list
+      class="messages"
+      [config]="config()"
+      [messages]="store.messages()"
+      [pendingPrompt]="store.pendingPrompt()"
+      (prompt)="sendPrompt($event)"
+      (retry)="store.retry($event)"
+    />
+
+    <app-composer
+      [busy]="store.busy()"
+      [config]="config()"
+      (send)="store.send($event)"
+      (quickAction)="quickAction($event)"
+    />
+  </mat-sidenav-content>
+</mat-sidenav-container>

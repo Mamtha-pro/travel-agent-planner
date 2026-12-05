@@ -1,0 +1,45 @@
+<div class="legend">
+  <span><i class="standard"></i>Standard</span>
+  <span><i class="premium"></i>Premium +₹1,500</span>
+  <span><i class="exit"></i>Exit row +₹500</span>
+  <span><i class="selected"></i>Selected</span>
+  <span><i class="taken"></i>Taken</span>
+</div>
+
+<div class="cabin">
+  @for (r of rows(); track r.row) {
+    <div class="row">
+      @for (s of r.left; track s.number) {
+        <button
+          type="button"
+          class="seat"
+          [class]="'seat ' + s.type"
+          [class.selected]="isSelected(s)"
+          [disabled]="!s.available"
+          [attr.title]="title(s)"
+          [attr.aria-pressed]="isSelected(s)"
+          [attr.aria-label]="'Seat ' + s.number + (s.available ? '' : ' taken')"
+          (click)="toggle.emit(s.number)"
+        >
+          {{ s.available ? letter(s) : '✕' }}
+        </button>
+      }
+      <span class="row-no">{{ r.row }}</span>
+      @for (s of r.right; track s.number) {
+        <button
+          type="button"
+          class="seat"
+          [class]="'seat ' + s.type"
+          [class.selected]="isSelected(s)"
+          [disabled]="!s.available"
+          [attr.title]="title(s)"
+          [attr.aria-pressed]="isSelected(s)"
+          [attr.aria-label]="'Seat ' + s.number + (s.available ? '' : ' taken')"
+          (click)="toggle.emit(s.number)"
+        >
+          {{ s.available ? letter(s) : '✕' }}
+        </button>
+      }
+    </div>
+  }
+</div>

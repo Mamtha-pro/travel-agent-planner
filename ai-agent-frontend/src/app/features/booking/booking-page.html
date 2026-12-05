@@ -1,0 +1,150 @@
+<mat-toolbar class="toolbar">
+  <a mat-icon-button routerLink="/" aria-label="Back to chat"><mat-icon>arrow_back</mat-icon></a>
+  <span class="title">Book a flight</span>
+</mat-toolbar>
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+<main class="page scroll-thin">
+  <section class="aira">
+    <div class="avatar"><app-hostess /></div>
+    <div>
+      <div class="aira-name">Aira <span>· Booking assistant</span></div>
+      <div class="say" role="status">{{ say() }}</div>
+    </div>
+  </section>
+
+  <mat-stepper class="stepper" [selectedIndex]="step()" [linear]="false" labelPosition="bottom">
+    <mat-step label="Route" [completed]="step() > 0" [editable]="false">
+      @if (step() === 0) {
+        <form class="panel" [formGroup]="routeForm" (ngSubmit)="searchFlights()">
+          <div class="grid">
+            <mat-form-field appearance="outline">
+              <mat-label>From</mat-label>
+              <mat-select formControlName="from">
+                @for (c of cities; track c) {
+                  <mat-option [value]="c">{{ c }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>To</mat-label>
+              <mat-select formControlName="to">
+                @for (c of cities; track c) {
+                  <mat-option [value]="c">{{ c }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Date</mat-label>
+              <input matInput type="date" formControlName="date" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Passengers</mat-label>
+              <input matInput type="number" min="1" max="6" formControlName="pax" />
+            </mat-form-field>
+          </div>
+          <div class="actions">
+            <span></span>
+            <button mat-flat-button type="submit" [disabled]="loading() || routeForm.invalid">
+              Search flights <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </form>
+      }
+    </mat-step>
+
+    <mat-step label="Flight" [completed]="step() > 1" [editable]="false">
+      @if (step() === 1) {
+        <div class="panel">
+          @for (f of flights(); track f.flightId) {
+            <button type="button" class="flight" [disabled]="loading()" (click)="selectFlight(f)">
+              <span class="info">
+                <span class="airline">{{ f.airline }} <small>{{ f.flightId }}</small></span>
+                <span class="route">{{ f.source }} → {{ f.destination }} · departs {{ f.departure }}</span>
+              </span>
+              <span class="price">
+                <b>{{ f.price | inr }}</b>
+                <small>per seat</small>
+              </span>
+            </button>
+          } @empty {
+            <p class="empty">No flights found for that route and date. Try another one.</p>
+          }
+          <div class="actions">
+            <button mat-button type="button" (click)="goTo(0)"><mat-icon>arrow_back</mat-icon> Back</button>
+            <span></span>
+          </div>
+        </div>
+      }
+    </mat-step>
+
+    <mat-step label="Seats" [completed]="step() > 2" [editable]="false">
+      @if (step() === 2) {
+        <div class="panel">
+          <app-seat-map [seats]="seats()" [selected]="selected()" (toggle)="toggleSeat($event)" />
+          <div class="actions">
+            <button mat-button type="button" (click)="goTo(1)"><mat-icon>arrow_back</mat-icon> Flights</button>
+            <div class="summary">
+              <span><b>{{ selected().join(', ') || '—' }}</b> · {{ total() | inr }}</span>
+              <button mat-flat-button type="button" [disabled]="!seatsReady()" (click)="goTo(3)">
+                Continue <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </mat-step>
+
+    <mat-step label="Passenger" [completed]="step() > 3" [editable]="false">
+      @if (step() === 3 && flight(); as f) {
+        <form class="panel" [formGroup]="passengerForm" (ngSubmit)="confirm()">
+          <div class="trip">
+            <div class="trip-title">{{ f.airline }} {{ f.flightId }} · {{ f.source }} → {{ f.destination }}</div>
+            <div class="trip-sub">{{ f.date }} · {{ f.departure }} · Seats {{ selected().join(', ') }}</div>
+            <div class="trip-total">Total {{ total() | inr }}</div>
+          </div>
+          <div class="grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Passenger name</mat-label>
+              <input matInput formControlName="name" placeholder="As on ID" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Email (optional)</mat-label>
+              <input matInput type="email" formControlName="email" />
+            </mat-form-field>
+          </div>
+          <div class="actions">
+            <button mat-button type="button" (click)="goTo(2)"><mat-icon>arrow_back</mat-icon> Seats</button>
+            <button mat-flat-button type="submit" [disabled]="loading()">Confirm booking ✓</button>
+          </div>
+        </form>
+      }
+    </mat-step>
+
+    <mat-step label="Done" [completed]="step() === 4" [editable]="false">
+      @if (step() === 4 && booking(); as b) {
+        @if (flight(); as f) {
+          <div class="panel done">
+            <div class="party">🎉</div>
+            <div class="ref-label">Booking reference</div>
+            <div class="ref">{{ b.bookingRef }}</div>
+            <p>
+              {{ b.passenger }} · {{ f.airline }} {{ b.flightId }}<br />
+              {{ f.source }} → {{ f.destination }} on {{ f.date }} at {{ f.departure }}<br />
+              Seats <b>{{ b.seats.join(', ') }}</b> · Total <b>{{ b.totalPrice | inr }}</b>
+            </p>
+            <div class="actions center">
+              <button mat-flat-button type="button" (click)="done()">Done</button>
+            </div>
+          </div>
+        }
+      }
+    </mat-step>
+  </mat-stepper>
+
+  @if (error(); as message) {
+    <div class="error" role="alert">{{ message }}</div>
+  }
+</main>
